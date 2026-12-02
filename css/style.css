@@ -295,7 +295,7 @@ h2 { font-size: 22px; }
 }
 .album-item svg { width: 100%; height: 92px; }
 .album-item .nm { font-weight: 800; font-size: 14px; }
-.album-item.locked svg { filter: brightness(0) opacity(.18); }
+.album-item.locked svg { opacity: .8; }
 .album-item.locked .nm { opacity: .5; }
 .badge {
   position: absolute; top: -10px; right: -8px;
@@ -386,3 +386,96 @@ h2 { font-size: 22px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===================== Münzen ===================== */
+.topbar { position: relative; align-items: center; }
+.coin-ico {
+  display: inline-block; width: 22px; height: 22px; vertical-align: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #ffd23f 45%, #e0a800 47%, #e0a800 55%, #ffd23f 57%);
+  border: 3px solid var(--ol);
+  box-sizing: border-box;
+}
+.coins {
+  position: absolute; right: 14px; top: calc(16px + env(safe-area-inset-top));
+  font-family: var(--font); font-size: 20px; font-weight: 800; color: var(--ol);
+  background: #fff;
+  border: 3px solid var(--ol); border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ol);
+  padding: 3px 12px 1px 6px;
+  display: flex; align-items: center; gap: 6px;
+  cursor: pointer;
+}
+.coins.bump { animation: coinbump .6s cubic-bezier(.2,1.8,.5,1); }
+@keyframes coinbump { 0% { transform: scale(1); } 40% { transform: scale(1.35) rotate(-6deg); background: #fff3b0; } 100% { transform: scale(1); } }
+@media (max-width: 420px) {
+  .topbar { justify-content: flex-start; padding-left: 18px; }
+  .logo { font-size: 28px; }
+}
+
+/* ===================== Lernzeit ===================== */
+.duration { margin-top: 12px; }
+.dur-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.dur-btn {
+  font-family: var(--font); font-size: 30px; font-weight: 800; line-height: 1;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--yellow); color: var(--ol);
+  border: 3px solid var(--ol); box-shadow: 0 4px 0 var(--ol);
+  cursor: pointer; padding: 0 0 4px;
+}
+.dur-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ol); }
+.dur-btn:disabled { background: #eee6cf; opacity: .6; cursor: default; transform: none; box-shadow: 0 4px 0 var(--ol); }
+.dur-mid { min-width: 110px; text-align: center; line-height: 1.1; }
+.dur-mid small { display: block; font-weight: 700; font-size: 13px; opacity: .7; }
+.dur-mid b { font-size: 26px; }
+.reward { margin-top: 6px; font-weight: 700; font-size: 15px; }
+.reward b { font-size: 17px; }
+
+/* ===================== Samen-Leiste ===================== */
+.picker-title small { font-size: 13px; opacity: .65; font-weight: 700; }
+.picker {
+  display: flex; overflow-x: auto; gap: 10px;
+  scroll-snap-type: x proximity;
+  padding: 8px 4px 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.seed-btn { flex: 0 0 86px; scroll-snap-align: start; }
+.seed-btn svg { height: 72px; }
+.seed-btn.unknown span { opacity: .55; }
+
+/* ===================== Laden ===================== */
+.shop-head p { margin: 0; font-weight: 600; text-align: center; }
+.shop { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.shop-item {
+  background: linear-gradient(180deg, #eafaff, #fff);
+  border: 3px solid var(--ol); border-radius: 18px;
+  padding: 8px 8px 10px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.shop-item svg { width: 100%; height: 84px; }
+.shop-item .nm { font-weight: 800; font-size: 16px; }
+.shop-item.is-owned { background: linear-gradient(180deg, #e3f9d2, #fff); }
+.owned { font-weight: 800; color: var(--green-dark); padding: 6px 0 2px; }
+.btn-go-small { background: var(--yellow); }
+.btn-locked { background: #eee6cf; color: #8a7d68; }
+.buy { padding: 4px 16px 2px; font-size: 17px; }
+
+/* ===================== Topf wählen ===================== */
+.pot-choose-title { font-weight: 800; margin-bottom: 4px; }
+.pot-choose { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.pot-opt {
+  width: 64px; height: 56px; padding: 2px;
+  background: #fff; border: 3px solid var(--ol); border-radius: 14px;
+  cursor: pointer; box-shadow: 0 3px 0 var(--ol);
+}
+.pot-opt svg { width: 100%; height: 100%; }
+.pot-opt[aria-pressed="true"] { background: #d7f7b8; transform: translateY(-2px); box-shadow: 0 5px 0 var(--ol); }
+.tip { text-align: center; font-size: 13px; font-weight: 700; opacity: .7; margin: 0 0 8px; }
+.modal { max-height: calc(100vh - 40px); overflow-y: auto; }
+
+/* Tabbar mit drei Tabs */
+.tab { padding: 6px 14px 4px; }
+.album { grid-template-columns: repeat(3, 1fr); }
+.pl .buzz { animation: buzz 1.2s ease-in-out infinite; }
+@keyframes buzz { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-4px,-3px); } }

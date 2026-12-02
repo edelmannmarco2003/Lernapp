@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lerngarten</title>
-  <meta name="description" content="Lerne 1 Stunde konzentriert und lass dabei eine Pflanze wachsen.">
+  <meta name="description" content="Lerne konzentriert und lass dabei eine Pflanze wachsen.">
   <meta name="theme-color" content="#8fd8ff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Lerngarten">
@@ -26,6 +26,7 @@
 
   <header class="topbar">
     <div class="logo"><span class="logo-leaf">🌱</span> Lerngarten</div>
+    <button class="coins" id="coins" title="Deine Münzen – zum Laden"><span class="coin-ico" aria-hidden="true"></span><span id="coin-count">0</span></button>
   </header>
 
   <main>
@@ -44,10 +45,18 @@
           <div class="vine-fill" id="vine-fill"></div>
           <div class="vine-marks"><span></span><span></span><span></span></div>
         </div>
+        <div class="duration" id="duration">
+          <div class="dur-row">
+            <button class="dur-btn" id="dur-minus" aria-label="Kürzer">−</button>
+            <div class="dur-mid"><small>Lernzeit</small><b id="dur-value">1 Std</b></div>
+            <button class="dur-btn" id="dur-plus" aria-label="Länger">+</button>
+          </div>
+          <div class="reward">Belohnung: <span class="coin-ico" aria-hidden="true"></span> <b id="reward">+60</b></div>
+        </div>
       </div>
 
       <div id="picker-wrap" class="card picker-card">
-        <div class="picker-title">Samen auswählen</div>
+        <div class="picker-title">Samen auswählen <small>– ??? sind noch unentdeckt</small></div>
         <div class="picker" id="picker" role="radiogroup" aria-label="Pflanze auswählen"></div>
       </div>
 
@@ -56,6 +65,18 @@
         <button class="btn btn-quit hidden" id="btn-quit">Aufgeben</button>
       </div>
       <p class="hint" id="hint">⚠️ Wenn du die App schließt oder verlässt, verwelkt deine Pflanze!</p>
+    </section>
+
+    <!-- ===== Laden ===== -->
+    <section id="view-shop" class="view" aria-label="Laden">
+      <div class="card shop-head">
+        <h1>🛒 Topf-Laden</h1>
+        <p>Für jede gelernte Minute bekommst du <b>1 Münze</b>, für jede neu entdeckte Pflanze gibt's einen <b>Bonus</b>.
+          Gekaufte Töpfe kannst du im Gartenhaus deinen Pflanzen geben.</p>
+      </div>
+      <div class="card">
+        <div class="shop" id="shop"></div>
+      </div>
     </section>
 
     <!-- ===== Gartenhaus ===== -->
@@ -86,7 +107,8 @@
 
   <nav class="tabbar">
     <button class="tab active" data-view="learn"><span>⏳</span>Lernen</button>
-    <button class="tab" data-view="garden"><span>🏡</span>Gartenhaus</button>
+    <button class="tab" data-view="garden"><span>🏡</span>Garten</button>
+    <button class="tab" data-view="shop"><span>🛒</span>Laden</button>
   </nav>
 
   <!-- Dialog -->
@@ -95,6 +117,7 @@
       <div class="modal-plant" id="modal-plant"></div>
       <h2 id="modal-title"></h2>
       <p id="modal-text"></p>
+      <div id="modal-extra"></div>
       <div class="modal-actions" id="modal-actions"></div>
     </div>
   </div>

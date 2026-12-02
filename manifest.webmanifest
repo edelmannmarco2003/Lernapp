@@ -1,7 +1,7 @@
 {
   "name": "Lerngarten",
   "short_name": "Lerngarten",
-  "description": "Lerne 1 Stunde konzentriert und lass dabei eine Pflanze wachsen.",
+  "description": "Lerne konzentriert und lass dabei eine Pflanze wachsen.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

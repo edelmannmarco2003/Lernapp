@@ -1,5 +1,5 @@
 /* Lerngarten – Offline-Cache */
-const CACHE = 'lerngarten-v1';
+const CACHE = 'lerngarten-v2';
 const ASSETS = [
   './', 'index.html', 'css/style.css', 'js/plants.js', 'js/app.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'
